@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>This is For You</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      background: #FBF5F4;
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+      width: 100vw;
+      overflow-x: hidden;
+      transition: opacity 0.7s ease;
+      opacity: 1;
+    }
+    body.fadeout {
+      opacity: 0;
+    }
+    .container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      background: radial-gradient(circle at top left, #fff8f8 0%, #fbe9e9 100%);
+      opacity: 0.98;
+    }
+    .overflow-group {
+      position: relative;
+      max-width: 1300px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 40px;
+    }
+    .letter-card {
+      position: relative;
+      background: rgba(255,255,255,0.96);
+      border-radius: 2.5rem;
+      box-shadow: 0 12px 40px rgba(193,173,173,0.18);
+      border: 2.5px solid #f1dede;
+      padding: 4.5rem 8rem 4.5rem 8rem;
+      text-align: center;
+      max-width: 1050px;
+      width: 100%;
+      font-size: 1.6rem;
+      z-index: 2;
+      overflow: visible;
+    }
+    .top-img {
+      position: absolute;
+      top: -70px;
+      right: -110px;
+      width: 220px;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .stamp-svg {
+      position: absolute;
+      bottom: -90px;
+      left: -110px;
+      width: 265px;
+      height: 265px;
+      z-index: 10;
+      pointer-events: none;
+    }
+    h1 {
+      font-size: 2.6rem;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.23em;
+      color: #4d4d4d;
+      margin: 0;
+      text-transform: uppercase;
+    }
+    h2 {
+      font-size: 4rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      color: #F7B5CF;
+      margin: 28px 0 0 0;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+    }
+    h3 {
+      font-size: 2.7rem;
+      font-family: 'Playfair Display', serif;
+      color: #F7B5CF;
+      font-style: italic;
+      margin: 2.2rem 0 0;
+      font-weight: 700;
+    }
+    .letter-text {
+      color: #414141;
+      margin: 2.9rem 0 2.4rem 0;
+      font-size: 2rem;
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.6;
+    }
+    h4 {
+      font-size: 2.1rem;
+      font-family: 'Playfair Display', serif;
+      color: #1f1f1f;
+      font-style: italic;
+      font-weight: 800;
+      margin: 0 0 2.5rem 0;
+    }
+    .button-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1050px;
+      width: 100%;
+      padding: 0 8rem;
+      margin-top: 2.8rem;
+      z-index: 2;
+    }
+    .button {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.2rem;
+      padding: 1.3rem 5rem;
+      border-radius: 2.8rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.09);
+      transition: background 0.2s;
+    }
+    .button-back {
+      background: #9EC1E6; color: #333;
+    }
+    .button-back:hover {
+      background: #7fa8ce;
+    }
+    .button-next {
+      background: #F7D9E6; color: #333;
+    }
+    .button-next:hover {
+      background: #F7B5CF;
+    }
+    @media (max-width: 900px) {
+      .overflow-group {
+        max-width: 98vw;
+      }
+      .letter-card {
+        max-width: 97vw;
+        padding: 2.2rem 2vw;
+      }
+      .button-row {
+        max-width: 97vw;
+        padding: 0 2vw;
+      }
+      .top-img {
+        width: 130px;
+        right: -45px;
+      }
+      .stamp-svg {
+        width: 150px;
+        height: 150px;
+        left: -45px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="overflow-group">
+      <svg class="top-img" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" aria-label="Cute Cat">
+        <circle cx="110" cy="120" r="78" fill="#fff" stroke="#f1dede" stroke-width="5" />
+        <path d="M52 82L62 25l48 48M168 82l-10-57-48 48" fill="#fff" stroke="#d8b6bd" stroke-width="7" stroke-linejoin="round" />
+        <circle cx="82" cy="112" r="6" fill="#414141" />
+        <circle cx="138" cy="112" r="6" fill="#414141" />
+        <path d="M103 128q7 7 14 0M110 128v8" fill="none" stroke="#c83d52" stroke-width="5" stroke-linecap="round" />
+        <path d="M88 140q22 20 44 0" fill="none" stroke="#d8b6bd" stroke-width="5" stroke-linecap="round" />
+        <path d="M38 124l35 8M182 124l-35 8M40 148l34-5M180 148l-34-5" stroke="#414141" stroke-width="3" stroke-linecap="round" />
+        <path d="M110 150c-18 10-18 33 0 43 18-10 18-33 0-43Z" fill="#f7b5cf" />
+      </svg>
+      <svg
+        class="stamp-svg"
+        viewBox="0 0 200 200"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-label="Heart Stamp"
+      >
+        <circle cx="100" cy="100" r="88" stroke="#c83d52" stroke-width="7" fill="none" opacity="0.98" />
+        <circle cx="100" cy="100" r="77" stroke="#c83d52" stroke-width="4.2" fill="none" opacity="0.94" />
+        <circle cx="100" cy="100" r="62" stroke="#c83d52" stroke-width="3.1" fill="none" opacity="0.9" />
+        <g>
+          <circle cx="186" cy="100" r="4" fill="#c83d52" />
+          <circle cx="179" cy="126.5" r="4" fill="#c83d52" />
+          <circle cx="163" cy="148" r="4" fill="#c83d52" />
+          <circle cx="140" cy="163" r="4" fill="#c83d52" />
+          <circle cx="114" cy="170" r="4" fill="#c83d52" />
+          <circle cx="86" cy="170" r="4" fill="#c83d52" />
+          <circle cx="60" cy="163" r="4" fill="#c83d52" />
+          <circle cx="37" cy="148" r="4" fill="#c83d52" />
+          <circle cx="21" cy="126.5" r="4" fill="#c83d52" />
+          <circle cx="14" cy="100" r="4" fill="#c83d52" />
+          <circle cx="21" cy="73.5" r="4" fill="#c83d52" />
+          <circle cx="37" cy="52" r="4" fill="#c83d52" />
+          <circle cx="60" cy="37" r="4" fill="#c83d52" />
+          <circle cx="86" cy="30" r="4" fill="#c83d52" />
+          <circle cx="114" cy="30" r="4" fill="#c83d52" />
+          <circle cx="140" cy="37" r="4" fill="#c83d52" />
+          <circle cx="163" cy="52" r="4" fill="#c83d52" />
+          <circle cx="179" cy="73.5" r="4" fill="#c83d52" />
+        </g>
+        <path
+          d="M100,120 C128,115 128,84 100,74 C72,84 72,115 100,120Z"
+          fill="#c83d52"
+          stroke="#b23a4b"
+          stroke-width="2"
+          opacity="0.97"
+        />
+        <text
+          x="100"
+          y="75"
+          text-anchor="middle"
+          fill="#c83d52"
+          font-family="Montserrat, sans-serif"
+          font-size="26"
+          font-weight="700"
+          letter-spacing="0.14em"
+        >LOVE</text>
+        <text
+          x="100"
+          y="138"
+          text-anchor="middle"
+          fill="#b23a4b"
+          font-family="Montserrat, sans-serif"
+          font-size="16"
+          font-weight="600"
+          letter-spacing="0.1em"
+        >STAMPED</text>
+      </svg>
+      <div class="letter-card">
+        <h1>A LETTER</h1>
+        <h2>FOR YOU ✧</h2>
+        <h3>My Dearest Baccha,</h3>
+        <p class="letter-text">
+          I'm sorry baccha.<br />
+          Dooriyan toh sirf lafzon ki hain,<br />
+          Dil toh aaj bhi tumhare paas hi hai.<br />
+          Maaf kar do na is naadaan dil ko,<br />
+          Jo tumhare bina ab behaal sa hai.
+          <span style="color: #F7B5CF; font-size: 2.2rem">💗</span>
+        </p>
+        <h4>
+          With all my love — Your Madam Ji
+          <span style="font-style: normal; font-size: 2.3rem">💌</span>
+        </h4>
+      </div>
+    </div>
+    <div class="button-row">
+      <button class="button button-back" id="backButton">&larr; Back</button>
+      <button class="button button-next" id="nextButton">Next &rarr;</button>
+    </div>
+  </div>
+  <script>
+    const fadeDuration = 700;
+    function navigateWithFade(url) {
+      document.body.classList.add("fadeout");
+      setTimeout(() => {
+        window.location.href = url;
+      }, fadeDuration);
+    }
+
+    document.getElementById("nextButton").addEventListener("click", () => {
+      navigateWithFade("SpecialCard.html");
+    });
+
+    document.getElementById("backButton").addEventListener("click", () => {
+      navigateWithFade("FillHeart.html");
+    });
+  </script>
+</body>
+</html>
