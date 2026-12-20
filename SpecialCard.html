@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Special Cards</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@700&display=swap"
+    rel="stylesheet"
+  >
+  <style>
+    body {
+      background: #fbf5f4;
+      min-height: 100vh;
+      font-family: "Montserrat", sans-serif;
+      margin: 0;
+      color: #2c2c2c;
+      transition: opacity 0.7s ease;
+      opacity: 1;
+    }
+
+    body.fadeout {
+      opacity: 0;
+    }
+
+    .outer-container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card-container {
+      background: rgba(255, 255, 255, 0.85);
+      border: 2.5px solid #e7d8d2;
+      border-radius: 32px;
+      box-shadow: 0 16px 60px rgba(193, 173, 173, 0.23);
+      max-width: 990px;
+      width: calc(100% - 48px);
+      margin: 48px auto 116px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      backdrop-filter: blur(6px);
+    }
+
+    .card-header {
+      padding: 46px 64px 0;
+      text-align: center;
+    }
+
+    .card-title {
+      font-family: "Playfair Display", serif;
+      color: #d84b5a;
+      font-weight: 700;
+      font-size: 3.6rem;
+      margin: 0 0 10px;
+    }
+
+    .card-header-bar {
+      border-top: 2px solid #22222220;
+      border-bottom: 2px solid #22222220;
+      margin-top: 24px;
+      margin-bottom: 16px;
+    }
+
+    .card-meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: "Cormorant Garamond", serif;
+      color: #444;
+      font-size: 1.07rem;
+      margin: 18px 0 16px;
+      padding: 0 1rem;
+    }
+
+    .card-meta-row span {
+      font-weight: 700;
+    }
+
+    .card-image-section {
+      background: #faf4f3;
+      margin: 22px 38px 0;
+      border: 2px solid #2c2c2c30;
+      border-radius: 28px;
+      position: relative;
+      min-height: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .carousel-image-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      min-height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .carousel-image {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 18px;
+      box-shadow: 0 2px 18px #d84b5a1f;
+      border: 1px solid #d84b5a1f;
+      left: 0;
+      top: 0;
+      opacity: 0;
+      transition: opacity 0.35s;
+      z-index: 2;
+    }
+
+    .carousel-image.active {
+      opacity: 1;
+      z-index: 3;
+    }
+
+    .carousel-caption {
+      position: absolute;
+      bottom: 24px;
+      width: 100%;
+      text-align: center;
+      font-size: 2rem;
+      font-family: "Dancing Script", cursive;
+      color: #d84b5a;
+      font-style: italic;
+      text-shadow: 0 1px 10px #fff7f7;
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    .icon-corner {
+      position: absolute;
+      opacity: 0.5;
+      z-index: 10;
+    }
+
+    .icon-corner.left-top {
+      left: 24px;
+      top: 24px;
+      opacity: 0.32;
+    }
+
+    .icon-corner.right-bottom {
+      right: 26px;
+      bottom: 24px;
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #fff5f4cc;
+      border: 1.5px solid #d84b5a80;
+      border-radius: 50%;
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: #d84b5a;
+      cursor: pointer;
+      z-index: 20;
+      box-shadow: 0 1px 8px #d84b5a15;
+      backdrop-filter: blur(8px);
+      transition: background 0.2s, color 0.2s;
+      user-select: none;
+    }
+
+    .carousel-arrow:hover {
+      background: #d84b5a;
+      color: #fff;
+    }
+
+    .carousel-arrow.left {
+      left: 12px;
+    }
+
+    .carousel-arrow.right {
+      right: 12px;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 1.17rem;
+      border-top: 2px solid #22222220;
+      color: #2c2c2c;
+      font-family: "Cormorant Garamond", serif;
+      padding: 28px 64px 36px;
+    }
+
+    .card-footer .card-date,
+    .card-footer .card-valid {
+      font-size: 1.26em;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .card-footer .footer-note {
+      text-align: right;
+      font-size: 1.35em;
+      color: #d84b5a;
+      font-family: "Dancing Script", cursive;
+    }
+
+    .nav-button {
+      position: fixed;
+      bottom: 44px;
+      border: none;
+      font-family: "Montserrat", sans-serif;
+      font-size: 1.2rem;
+      border-radius: 1.7em;
+      padding: 18px 44px;
+      box-shadow: 0 2px 18px #c1adad33;
+      cursor: pointer;
+      left: 46px;
+      background: #9ec1e6;
+      color: #333;
+      z-index: 100;
+      transition: background 0.2s;
+    }
+
+    .nav-button:hover {
+      background: #7fa8ce;
+    }
+
+    .nav-button.next {
+      right: 46px;
+      left: auto;
+      background: #f7d9e6;
+    }
+
+    .nav-button.next:hover {
+      background: #f7b5cf;
+    }
+
+    @media (max-width: 900px) {
+      .card-container {
+        width: calc(100% - 24px);
+        margin-top: 24px;
+      }
+
+      .card-header,
+      .card-footer {
+        padding: 24px;
+      }
+
+      .card-title {
+        font-size: 2.4rem;
+      }
+
+      .card-image-section {
+        margin: 14px 12px 0;
+        min-height: 300px;
+      }
+
+      .carousel-image-wrapper {
+        min-height: 300px;
+      }
+
+      .nav-button {
+        left: 12px;
+        bottom: 12px;
+        padding: 12px 24px;
+      }
+
+      .nav-button.next {
+        right: 12px;
+        left: auto;
+      }
+
+      .card-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="outer-container">
+    <div class="card-container">
+      <div class="card-header">
+        <h1 class="card-title">Special Cards</h1>
+        <div class="card-header-bar"></div>
+        <div class="card-meta-row">
+          <span>FROM: Me</span>
+          <span>TO: My Love</span>
+        </div>
+      </div>
+
+      <div class="card-image-section">
+        <div class="carousel-image-wrapper">
+          <span class="icon-corner left-top" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2.1c4.6 3.4 5.9 10.2 3.1 14.8-2.1 3.4-6.2 5.1-10.2 4.3-.4-2.4.4-4.8 2.2-6.5C10 13 11.4 12.1 13 11.1"></path>
+              <path d="M13 11.1c-3.1-2.9-4.3-7.5-2.2-10.8"></path>
+              <path d="m14.5 12.5 6 6"></path>
+              <path d="m18 16 2.5 2.5"></path>
+            </svg>
+          </span>
+
+          <img src="images/pic1-CzYwUIkT.jpg" alt="Photo 1" class="carousel-image active" id="image0">
+          <img src="images/pic2-DDdxw6b7.gif" alt="Photo 2" class="carousel-image" id="image1">
+          <img src="images/pic3-BzPg4yUa.jpg" alt="Photo 3" class="carousel-image" id="image2">
+
+          <div class="carousel-caption" id="carousel-caption">Some Flowers For You</div>
+
+          <span class="icon-corner right-bottom" aria-hidden="true">
+            <svg width="40" height="40" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.003 21.352c-.347-.19-8.32-4.88-8.32-11.446 0-3.08 2.498-5.578 5.578-5.578 1.83 0 3.538.88 4.618 2.26a4.954 4.954 0 0 1 4.618-2.26c3.08 0 5.578 2.498 5.578 5.578 0 6.565-7.972 11.255-8.32 11.446a.998.998 0 0 1-1.092 0z"></path>
+            </svg>
+          </span>
+
+          <button class="carousel-arrow left" type="button" onclick="prevImage()" aria-label="Previous photo">&lt;</button>
+          <button class="carousel-arrow right" type="button" onclick="nextImage()" aria-label="Next photo">&gt;</button>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <div>
+          <div class="card-date"><span>DATE:</span> Now</div>
+          <div class="card-valid"><span>VALID FOR:</span> Forever</div>
+        </div>
+        <div class="footer-note">with love, Your Madam Ji 💌</div>
+      </div>
+    </div>
+
+    <button class="nav-button" id="btnBack" type="button">&larr; Back</button>
+    <button class="nav-button next" id="btnNext" type="button">Next &rarr;</button>
+  </div>
+
+  <script>
+    const images = [
+      document.getElementById("image0"),
+      document.getElementById("image1"),
+      document.getElementById("image2")
+    ];
+    const captions = ["Some Flowers For You", "I <3 You Card", "Hehe"];
+    let current = 0;
+
+    function showImage(n) {
+      images.forEach((img, idx) => {
+        img.classList.toggle("active", idx === n);
+      });
+      document.getElementById("carousel-caption").textContent = captions[n];
+      current = n;
+    }
+
+    function prevImage() {
+      showImage((current + images.length - 1) % images.length);
+    }
+
+    function nextImage() {
+      showImage((current + 1) % images.length);
+    }
+
+    showImage(0);
+
+    function navigateWithFade(url) {
+      document.body.classList.add("fadeout");
+      setTimeout(() => {
+        window.location.href = url;
+      }, 700);
+    }
+
+    document.getElementById("btnBack").addEventListener("click", () => {
+      navigateWithFade("ThisIsForYou.html");
+    });
+
+    document.getElementById("btnNext").addEventListener("click", () => {
+      navigateWithFade("SongDedicatedToYou.html");
+    });
+  </script>
+</body>
+</html>
