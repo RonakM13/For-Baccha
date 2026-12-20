@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Songs Dedicated To You</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Playfair+Display:wght@400;700&family=Indie+Flower&family=Dancing+Script:wght@700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    body {
+      background: #fbf5f4;
+      min-height: 100vh;
+      font-family: "Montserrat", sans-serif;
+      color: #2c2c2c;
+      margin: 0;
+      transition: opacity 0.7s ease;
+      opacity: 1;
+    }
+
+    body.fadeout {
+      opacity: 0;
+    }
+
+    .center-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: radial-gradient(circle at top left, #fff8f8 0%, #fde5eb 100%);
+      overflow: hidden;
+    }
+
+    .music-card {
+      background: rgba(255, 255, 255, 0.97);
+      border: 3px solid #e7d8d2;
+      box-shadow: 0 16px 56px #c1adad22;
+      border-radius: 56px;
+      max-width: 900px;
+      min-width: 480px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 90px 72px 86px;
+      position: relative;
+      margin: 16px;
+    }
+
+    .music-title {
+      font-family: "Playfair Display", serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: #d84b5a;
+      margin: 0 0 50px;
+      letter-spacing: 0.02em;
+    }
+
+    .music-title .heart {
+      font-size: 2.2rem;
+      vertical-align: middle;
+      margin-left: 12px;
+      color: #d84b5a;
+    }
+
+    .avatar-shell {
+      width: 310px;
+      height: 310px;
+      border-radius: 40px;
+      overflow: hidden;
+      box-shadow: 0 12px 36px #d84b5a22;
+      border: 2px solid #d84b5a33;
+      background: #fff;
+      margin-bottom: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-shell img {
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      border-radius: 40px;
+      user-drag: none;
+      -webkit-user-drag: none;
+    }
+
+    .info-panel {
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 23px;
+      border: 2px solid #e7d8d2;
+      box-shadow: 0 2px 16px #d84b5a14 inset;
+      max-width: 420px;
+      width: 100%;
+      margin: 0 auto 50px;
+      padding: 24px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .status-text {
+      font-size: 1.2rem;
+      letter-spacing: 0.17em;
+      color: #d84b5a;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .song-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #232323;
+      margin: 0;
+    }
+
+    .music-slider-section {
+      width: 100%;
+      max-width: 420px;
+      margin-bottom: 48px;
+    }
+
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.3rem;
+      color: #2c2c2c;
+      margin-bottom: 14px;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .music-range-slider {
+      width: 100%;
+      accent-color: #d84b5a;
+      height: 8px;
+      border-radius: 6px;
+      background: linear-gradient(to right, #d84b5a 0%, #d84b5a 0%, #f1e5e5 0%, #f1e5e5 100%);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #d84b5a;
+      border: 3px solid #fff;
+      box-shadow: 0 0 7px #d84b5a55;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #d84b5a;
+      border: 3px solid #fff;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-track {
+      background: transparent;
+    }
+
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 44px;
+      margin-top: 32px;
+    }
+
+    .control-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 2px solid #d84b5a;
+      background: #fff;
+      color: #d84b5a;
+      font-size: 2.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 20px #d84b5a2c;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+
+    .control-btn:hover {
+      background: #d84b5a;
+      color: #fff;
+      box-shadow: 0 6px 28px #d84b5a46;
+    }
+
+    .control-btn.play {
+      background: linear-gradient(135deg, #d84b5a, #c03d4a);
+      color: #fff;
+      box-shadow: 0 8px 32px #d84b5a46;
+      border: 2px solid #a83545;
+      font-size: 2.7rem;
+      width: 104px;
+      height: 104px;
+      margin: 0 28px;
+      z-index: 2;
+    }
+
+    .nav-btn {
+      position: fixed;
+      bottom: 54px;
+      padding: 24px 54px;
+      border-radius: 2em;
+      font-size: 1.35rem;
+      box-shadow: 0 12px 40px #d84b5a55, 0 2px 12px #c1adad33;
+      border: none;
+      cursor: pointer;
+      z-index: 200;
+      font-weight: 700;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+
+    .nav-btn.back {
+      left: 70px;
+      background: #9ec1e6;
+      color: #333;
+    }
+
+    .nav-btn.next {
+      right: 70px;
+      background: #f7d9e6;
+      color: #333;
+    }
+
+    .nav-btn:hover {
+      background: #ffd9e6;
+      box-shadow: 0 18px 62px #d84b5a99;
+    }
+
+    @media (max-width: 900px) {
+      .center-container {
+        align-items: flex-start;
+        padding: 16px 0 130px;
+      }
+
+      .music-card {
+        max-width: calc(100vw - 24px);
+        min-width: 0;
+        width: 100%;
+        border-radius: 28px;
+        padding: 48px 16px;
+        margin: 0 12px;
+        box-sizing: border-box;
+      }
+
+      .music-title {
+        font-size: 2.2rem;
+        margin-bottom: 32px;
+      }
+
+      .avatar-shell {
+        width: min(310px, 75vw);
+        height: min(310px, 75vw);
+        margin-bottom: 36px;
+      }
+
+      .controls-bar {
+        gap: 12px;
+      }
+
+      .control-btn {
+        width: 56px;
+        height: 56px;
+      }
+
+      .control-btn.play {
+        width: 82px;
+        height: 82px;
+        margin: 0 8px;
+      }
+
+      .nav-btn,
+      .nav-btn.back,
+      .nav-btn.next {
+        left: auto;
+        right: auto;
+        bottom: 18px;
+        padding: 12px 22px;
+        font-size: 1rem;
+      }
+
+      .nav-btn.back {
+        left: 12px;
+      }
+
+      .nav-btn.next {
+        right: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="center-container">
+    <div class="music-card">
+      <h1 class="music-title">
+        Songs Dedicated To You <span class="heart">💗</span>
+      </h1>
+      <div class="avatar-shell">
+        <img src="images/music1-CfXgOANl.gif" alt="Koi V Nahi" draggable="false" />
+      </div>
+      <div class="info-panel">
+        <div class="status-text" id="song-status">
+          <span id="status-text-value">PAUSED</span>
+        </div>
+        <h2 class="song-title">Koi V Nahi</h2>
+      </div>
+      <div class="music-slider-section">
+        <div class="slider-labels">
+          <span id="current-time">0:00</span>
+          <span id="duration-time">0:20</span>
+        </div>
+        <div class="slider-row">
+          <input
+            type="range"
+            min="0"
+            max="20"
+            value="0"
+            class="music-range-slider"
+            id="seek-slider"
+          />
+        </div>
+      </div>
+      <div class="controls-bar">
+        <button class="control-btn" title="Previous" id="prev-btn">&#9198;</button>
+        <button class="control-btn play" title="Play/Pause" id="play-btn">&#9654;</button>
+        <button class="control-btn" title="Next" id="next-btn">&#9197;</button>
+      </div>
+      <audio preload="metadata" id="audio-player">
+        <source src="song/koi-v-nahi.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+    <button class="nav-btn back" id="backBtn">&#8592; Back</button>
+    <button class="nav-btn next" id="nextBtn">Next &#8594;</button>
+  </div>
+  <script>
+    const audio = document.getElementById("audio-player");
+    const playBtn = document.getElementById("play-btn");
+    const seekSlider = document.getElementById("seek-slider");
+    const curTimeLabel = document.getElementById("current-time");
+    const durTimeLabel = document.getElementById("duration-time");
+    const statusText = document.getElementById("status-text-value");
+    let isPlaying = false;
+
+    function formatTime(sec) {
+      sec = Math.floor(sec);
+      let m = Math.floor(sec / 60);
+      let s = sec % 60;
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
+    }
+
+    audio.addEventListener("loadedmetadata", () => {
+      durTimeLabel.textContent = formatTime(audio.duration);
+      seekSlider.max = Math.floor(audio.duration);
+    });
+
+    audio.addEventListener("timeupdate", () => {
+      seekSlider.value = Math.floor(audio.currentTime);
+      curTimeLabel.textContent = formatTime(audio.currentTime);
+      const percentage = audio.duration
+        ? (audio.currentTime / audio.duration) * 100
+        : 0;
+      seekSlider.style.background =
+        `linear-gradient(to right, #d84b5a 0%, #d84b5a ${percentage}%, #f1e5e5 ${percentage}%, #f1e5e5 100%)`;
+    });
+
+    seekSlider.addEventListener("input", () => {
+      audio.currentTime = Number(seekSlider.value);
+      curTimeLabel.textContent = formatTime(audio.currentTime);
+    });
+
+    playBtn.addEventListener("click", async () => {
+      if (!isPlaying) {
+        try {
+          await audio.play();
+          playBtn.innerHTML = "&#10073;&#10073;";
+          statusText.innerHTML =
+            '<span style="font-size:1.3em;">&#127925;</span> PLAYING <span style="font-size:1.3em;">&#127925;</span>';
+          isPlaying = true;
+        } catch {
+          statusText.textContent = "PAUSED";
+        }
+      } else {
+        audio.pause();
+        playBtn.innerHTML = "&#9654;";
+        statusText.textContent = "PAUSED";
+        isPlaying = false;
+      }
+    });
+
+    audio.addEventListener("pause", () => {
+      if (audio.currentTime === 0) {
+        playBtn.innerHTML = "&#9654;";
+      }
+    });
+
+    audio.addEventListener("ended", () => {
+      playBtn.innerHTML = "&#9654;";
+      statusText.textContent = "PAUSED";
+      isPlaying = false;
+      audio.currentTime = 0;
+      seekSlider.value = 0;
+      curTimeLabel.textContent = formatTime(0);
+    });
+
+    document.getElementById("prev-btn").addEventListener("click", () => {
+      audio.currentTime = 0;
+      audio.pause();
+      playBtn.innerHTML = "&#9654;";
+      statusText.textContent = "PAUSED";
+      isPlaying = false;
+      seekSlider.value = 0;
+      curTimeLabel.textContent = formatTime(0);
+    });
+
+    document.getElementById("next-btn").addEventListener("click", () => {
+      if (Number.isFinite(audio.duration)) {
+        audio.currentTime = audio.duration;
+      }
+      audio.pause();
+      playBtn.innerHTML = "&#9654;";
+      statusText.textContent = "PAUSED";
+      isPlaying = false;
+      seekSlider.value = seekSlider.max;
+      curTimeLabel.textContent = formatTime(audio.duration || 0);
+    });
+
+    function navigateWithFade(url) {
+      document.body.classList.add("fadeout");
+      setTimeout(() => {
+        window.location.href = url;
+      }, 700);
+    }
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      navigateWithFade("SpecialCard.html");
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      navigateWithFade("ThankYouCard.html");
+    });
+  </script>
+</body>
+</html>
